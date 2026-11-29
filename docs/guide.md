@@ -181,8 +181,6 @@ will automatically import a set of modules in a directory.
 
 ```nix
 let
-  # ...
-
   root = {
     modules = adios.lib.inject [
       adios-wrappers

@@ -2,11 +2,11 @@
   "nodes": {
     "adios": {
       "locked": {
-        "lastModified": 1794289902,
-        "narHash": "sha256-ueUs1QT403JWD/vlJxEiRLlggrV5uzTh2RW6TKjserI=",
+        "lastModified": 1795921025,
+        "narHash": "sha256-YMaNa7ATTxkjSqt9vtT5HmEwUz2+QEgWix2XIe/AKNw=",
         "owner": "llakala",
         "repo": "lladios",
-        "rev": "bf72303354e4d75c4b4b0b24cfb6f9938f8b7827",
+        "rev": "516e2a5b286005a0994d5b48f9b79a4b237f3023",
         "type": "github"
       },
       "original": {

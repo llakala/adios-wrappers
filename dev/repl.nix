@@ -8,17 +8,15 @@ let
   flake = builtins.getFlake (toString ../.);
   sources = import ./npins;
   inherit (flake) inputs outputs;
-  pkgs = import sources.nixpkgs {};
   adios = inputs.adios.adios;
 
-  root = {
-    modules = outputs.wrapperModules;
-  };
-
-  tree = adios root {
-    options = {
-      "/nixpkgs" = { inherit pkgs; };
-    };
+  tree = adios.eval {
+    modules = adios.lib.inject [
+      outputs.wrapperModules
+      {
+        nixpkgs.pkgs.default = import sources.nixpkgs {};
+      }
+    ];
   };
 in
 tree.modules

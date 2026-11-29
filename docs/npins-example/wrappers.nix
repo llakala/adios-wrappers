@@ -1,6 +1,6 @@
 {
   sources ? import ../npins,
-  pkgs ? import sources.nixpkgs {},
+  pkgs ? import sources.nixpkgs {}
 }:
 let
   adios = import sources.adios;
@@ -12,16 +12,14 @@ let
       # wrappers dir doesn't exist yet - add that yourself with your own
       # injections (see the usage docs)
       (adios.lib.importModules { directory = ./wrappers; })
+      {
+        # inject our value of pkgs in as the value
+        nixpkgs.pkgs.default = pkgs;
+      }
     ];
   };
-
-  tree = adios root {
-    options = {
-      "/nixpkgs" = {
-        inherit pkgs;
-      };
-    };
-  };
+  tree = adios.eval root;
 in
-# call each wrapper with empty args to get its output
-builtins.mapAttrs (_: module: module {}) tree.modules
+# expose an attrset where each module's name is keyed to its evaluated result:
+# in this case, the wrapped derivation
+builtins.mapAttrs (_: module: module.result) tree.modules
