@@ -71,7 +71,6 @@
         inherit (inputs.nixpkgs.lib) getExe;
       in
       ''
-        set -gx DIRENV_EXE_PATH ${getExe result}
         ${getExe result} hook fish | source
       ''
     );
@@ -82,7 +81,6 @@
         inherit (inputs.nixpkgs.lib) getExe;
       in
       ''
-        export DIRENV_EXE_PATH=${getExe result}
         eval "(${getExe result} hook zsh)"
       ''
     );
@@ -155,6 +153,7 @@
       };
       environment = {
         DIRENV_CONFIG = "$out/direnv";
+        DIRENV_EXE_PATH = "$out/bin/direnv";
       };
     }
   );
