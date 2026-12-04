@@ -44,9 +44,13 @@ in {
     # https://github.com/nix-community/home-manager/blob/aa308770461dcf22c333a5e8a31c8bddbde5bee9/modules/programs/keychain.nix#L115
     "/nushell".shellInit = promise (
       { options }: ''
-        let keychain_shell_command = (SHELL=bash ${command options}| parse -r '(\w+)="?(.*?)"?; export \1' | transpose -ird)
-        if not ($keychain_shell_command|is-empty) {
-          $keychain_shell_command | load-env
+        let keychain_shell_command = (
+          ^bash -c r#'${command options}'#
+          | parse -r '(\w+)="?(.*?)"?; export \1'
+          | transpose -ird
+        )
+        if not ($keychain_shell_command | is-empty) {
+          load-env $keychain_shell_command
         }
       ''
     );
