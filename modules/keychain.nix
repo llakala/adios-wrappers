@@ -42,11 +42,17 @@ in {
     "/zsh".zshrc = promise ({ options }: ''eval "$(${command options})"'');
     # Adapted from hm
     # https://github.com/nix-community/home-manager/blob/aa308770461dcf22c333a5e8a31c8bddbde5bee9/modules/programs/keychain.nix#L115
+    # Nushell can't run `command` because of differing syntax for env vars, so we
+    # pipe it into bash instead and turn the output into something nu can then use
     "/nushell".shellInit = promise (
       { options }: ''
-        let keychain_shell_command = (SHELL=bash ${command options}| parse -r '(\w+)="?(.*?)"?; export \1' | transpose -ird)
-        if not ($keychain_shell_command|is-empty) {
-          $keychain_shell_command | load-env
+        let keychain_shell_command = (
+          ^bash -c r#'${command options}'#
+          | parse -r '(\w+)="?(.*?)"?; export \1'
+          | transpose -ird
+        )
+        if not ($keychain_shell_command | is-empty) {
+          load-env $keychain_shell_command
         }
       ''
     );
