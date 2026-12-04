@@ -13,7 +13,10 @@ in {
     };
     pname = {
       type = types.string;
-      default = promise ({ options }: options.package.pname);
+      default = promise (
+        { options, inputs }:
+        options.package.pname or (inputs.nixpkgs.lib.getName options.package)
+      );
       description = ''
         The name of the package to be wrapped.
       '';
