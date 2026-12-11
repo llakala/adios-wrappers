@@ -42,6 +42,30 @@
         ${getExe result} init fish ${concatStringsSep " " options.flags} | source
       ''
     );
+
+    "/nushell".shellInit = promise (
+      { result, inputs, options }:
+      let
+        inherit (builtins) concatStringsSep;
+        inherit (inputs.nixpkgs.pkgs) gnused runCommand;
+        inherit (inputs.nixpkgs.lib) getExe;
+        # this is to replace the executable with the wrapped variant
+        zoxideConf =
+          runCommand "zoxide-conf.nu"
+            {
+              nativeBuiltInputs = [
+                gnused
+              ];
+            }
+            ''
+              ${getExe result} init nushell ${concatStringsSep " " options.flags} \
+                | sed 's|zoxide |${getExe result} |g' > $out
+            '';
+      in
+      ''
+        source ${zoxideConf}
+      ''
+    );
   };
 
   inputs.mkWrapper.options = promise (
