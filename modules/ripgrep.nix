@@ -48,6 +48,7 @@
       }
     else
       {
+        inherit (options) package;
         environment = {
           RIPGREP_CONFIG_PATH = options.configFile or null;
         };
