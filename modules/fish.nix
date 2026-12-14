@@ -68,7 +68,7 @@
               {
                 total = false;
                 verify = v: v ? expansion;
-                explain = v: "attribute 'expansion' required";
+                explain = _: "attribute 'expansion' required";
               };
           # Just renamed for a nicer internal name
           abbrType = types.rename "abbr" (types.either types.string customAbbr);
@@ -112,7 +112,7 @@
     interactiveShellInit = {
       type = types.new {
         name = "string-handling-awaiters";
-        verify = types.string.verify;
+        inherit (types.string) verify;
         explain =
           v:
           if v.__adiosAwaiting or false then
@@ -142,7 +142,7 @@
               ```
             ''
           else
-            (types.string.verify v);
+            types.string.verify v;
       };
       description = ''
         Shell initialization code to be automatically injected into the wrapped package.

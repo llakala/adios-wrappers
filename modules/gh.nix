@@ -46,8 +46,7 @@
   assertions = [
     {
       verify = { options }: !(options ? configDir && (options ? settings || options ? hosts));
-      explain =
-        { options }: "'options.configDir' is disjoint with 'options.settings' and 'options.hosts'";
+      explain = _: "'options.configDir' is disjoint with 'options.settings' and 'options.hosts'";
     }
   ];
 

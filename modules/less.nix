@@ -44,7 +44,7 @@
   ];
 
   inputs.mkWrapper.options = promise (
-    { options, inputs }:
+    { options }:
     let
       inherit (builtins) concatStringsSep;
     in {

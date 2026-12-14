@@ -35,7 +35,7 @@
   ];
 
   inputs.mkWrapper.options = promise (
-    { options, inputs }:
+    { options }:
     if options ? flags then
       {
         inherit (options) package flags;

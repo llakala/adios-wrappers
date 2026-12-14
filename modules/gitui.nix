@@ -152,7 +152,7 @@
             attrValues (
               mapAttrs (
                 name: value:
-                if (value ? char || value ? mod) then
+                if value ? char || value ? mod then
                   "${name}: Some(( code: ${if value ? char then value.char else ""}, modifiers: \"${
                     if value ? mod then value.mod else ""
                   }\")),"

@@ -26,7 +26,7 @@
         _: pkgs:
         import ./wrappers.nix {
           inherit pkgs;
-          adios = inputs.adios.adios;
+          inherit (inputs.adios) adios;
           adios-wrappers = inputs.adios-wrappers.wrapperModules;
         }
       );

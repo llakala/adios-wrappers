@@ -15,7 +15,7 @@
   };
 
   inputs.mkWrapper.options = promise (
-    { options, inputs, results }:
+    { options, results }:
     {
       inherit (options) package;
       environment = {

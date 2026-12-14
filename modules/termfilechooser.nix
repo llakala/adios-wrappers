@@ -47,7 +47,7 @@
           if options ? configFile then
             options.configFile
           else if options ? settings then
-            (generator.generate "config" options.settings)
+            generator.generate "config" options.settings
           else
             null;
       };
