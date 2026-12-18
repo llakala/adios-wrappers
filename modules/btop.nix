@@ -56,7 +56,7 @@
           mkValueString =
             v:
             if isBool v then
-              (if v then "True" else "False")
+              if v then "True" else "False"
             else if isString v then
               ''"${v}"''
             else

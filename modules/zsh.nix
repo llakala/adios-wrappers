@@ -189,7 +189,7 @@
               let
                 value = options.aliases.${name};
               in
-              if (value.global or false) then
+              if value.global or false then
                 "alias -g ${name}='${value.command}'"
               else
                 "alias ${name}='${value.command or value}'"

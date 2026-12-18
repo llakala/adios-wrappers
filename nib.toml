@@ -1,0 +1,14 @@
+[lint]
+select = ["all"]
+ignore = ["useless-has-attr", "unqualified-lib-function", "shadowed-binding", "bool-comparison"]
+
+[[lint.overrides]]
+paths = ["dev/npins/*"]
+ignore = ["all"]
+
+[[lint.overrides]]
+paths = ["docs/*"]
+ignore = ["flake-invisible-path"]
+
+[format]
+command = "nixfmt"

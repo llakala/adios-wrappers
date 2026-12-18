@@ -96,7 +96,7 @@
       inherit (options) package;
       flags = configFlag ++ styleFlag;
       environment = {
-        GTK_DEBUG = if (options.interactiveEnv or false) then "interactive" else null;
+        GTK_DEBUG = if options.interactiveEnv or false then "interactive" else null;
       };
     }
   );

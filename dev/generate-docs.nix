@@ -9,9 +9,7 @@ let
   flake = getFlake (toString ../.);
 
   # modules can opt out of docs generation by setting `meta.renderDocs = false;`
-  filteredModules = filterAttrValues (
-    wrapper: (wrapper.meta.renderDocs or null) != false
-  ) flake.wrapperModules;
+  filteredModules = filterAttrValues (wrapper: wrapper.meta.renderDocs or false) flake.wrapperModules;
 in
 mapAttrs (_: wrapper: {
   options = mapAttrs (

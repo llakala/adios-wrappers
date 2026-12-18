@@ -25,7 +25,7 @@ adios.lib.importModules {
   args = adios // {
     assertions.disjoint = a: b: {
       verify = { options }: !(options ? ${a} && options ? ${b});
-      explain = { options }: "'options.${a}' and 'options.${b}' are disjoint, but both were set";
+      explain = _: "'options.${a}' and 'options.${b}' are disjoint, but both were set";
     };
   };
 }

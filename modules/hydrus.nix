@@ -37,7 +37,7 @@
   };
 
   inputs.mkWrapper.options = promise (
-    { options, inputs }:
+    { options }:
     let
       inherit (builtins) concatStringsSep;
       mapFlags = flags: concatStringsSep " " (map (flag: "--add-flag \"${flag}\"") flags);

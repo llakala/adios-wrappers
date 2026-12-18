@@ -41,13 +41,14 @@
   ];
 
   inputs.mkWrapper.options = promise (
-    { options, inputs }:
+    { options }:
     if options ? flags then
       {
         inherit (options) package flags;
       }
     else
       {
+        inherit (options) package;
         environment = {
           RIPGREP_CONFIG_PATH = options.configFile or null;
         };

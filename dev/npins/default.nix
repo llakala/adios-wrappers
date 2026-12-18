@@ -192,12 +192,7 @@ let
 
   mkUrlSource =
     { fetchTarball, fetchurl, ... }:
-    {
-      url,
-      hash,
-      unpack,
-      ...
-    }:
+    { url, hash, unpack, ... }:
     (if unpack then fetchTarball else fetchurl) {
       inherit url;
       sha256 = hash;

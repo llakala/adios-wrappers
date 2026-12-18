@@ -1,7 +1,7 @@
 { stdenvNoCC, envsubst, lib, ... }:
 { package, startPlugins, optPlugins }:
 let
-  inherit (lib) attrNames attrValues getExe map;
+  inherit (lib) attrNames attrValues getExe;
 in
 stdenvNoCC.mkDerivation {
   name = "neovim-pluginDir";

@@ -111,7 +111,7 @@ in {
           in
           if value == null then
             []
-          else if (value.readFromFile or false) then
+          else if value.readFromFile or false then
             [ "--set-from-file ${var} \"${value.value}\"" ]
           else
             [ "--set ${var} \"${value}\"" ]

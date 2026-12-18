@@ -24,7 +24,7 @@
   };
 
   inputs.mkWrapper.options = promise (
-    { options, inputs }:
+    { options }:
     {
       inherit (options) package;
       symlinks = {
