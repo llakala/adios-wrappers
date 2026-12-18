@@ -135,7 +135,10 @@
         concatLists
         concatMap
         concatStringsSep
+        filter
+        isString
         listToAttrs
+        pathExists
         replaceStrings
         ;
       inherit (inputs.nixpkgs.pkgs) symlinkJoin writeText;
@@ -205,7 +208,10 @@
               "${options.package}/share/nvim/runtime"
               "${options.package}/lib/nvim"
             ]
-            ++ map (p: p + "/after") (options.devPlugins or [])
+            # after/ directories may not exist. nvim ignores them, but toLua
+            # tries to copy all paths to the store. still allow nonexistent
+            # string paths, cause maybe they'll exist at runtime
+            ++ filter (v: isString v || pathExists v) (map (p: p + "/after") (options.devPlugins or []))
           );
         in
         writeText "init.lua" /* lua */ ''
