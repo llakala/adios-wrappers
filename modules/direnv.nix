@@ -81,7 +81,7 @@
         inherit (inputs.nixpkgs.lib) getExe;
       in
       ''
-        eval "(${getExe result} hook zsh)"
+        eval "$(${getExe result} hook zsh)"
       ''
     );
 
